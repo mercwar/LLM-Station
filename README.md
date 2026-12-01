@@ -40,7 +40,7 @@
 </div>
 
 
-###### 🗝️ Browse 422+ AI Tools & Interfaces: Discover chat UIs, desktop clients (LM Studio, Jan, GPT4All), web frontends (Open WebUI, LibreChat, LobeChat), local runtimes, coding assistants, and directories without losing track of links.
+###### 💫 Browse 422+ AI Tools & Interfaces: Discover chat UIs, desktop clients (LM Studio, Jan, GPT4All), web frontends (Open WebUI, LibreChat, LobeChat), local runtimes, coding assistants, and directories without losing track of links.
 ###### 🔍 Find Tools Fast: Search by name, keyword, task, or your own notes, or filter with one click using category dropdowns and quick pills (All, ★ Favorites, ✎ With Notes, Core UIs, Directories & Feeds, and Runtimes, Agents & Tools).
 ###### ⭐ Keep Your Favorites & Notes Automatically: Star your go-to tools for quick access in the Most Recent Favorites strip, and save Current Tasks, Experience Notes, and Status Tags (Active, Tested, Bookmark) right in your browser.
 ###### 🪟 Launch Smoothly in Popup Windows: Click any tool to open its inspector and launch it in a dedicated popup window or new tab without getting stuck behind blocked embedded frames.
