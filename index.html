@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM-Station • Directory &amp; Session Memory Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050507',
+            glass: '#0c0d12',
+            glassLight: '#14161e',
+            goldGlow: '#FFD700',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style1.css?v=71" />
+  <link rel="stylesheet" href="styel2.css?v=71" />
+</head>
+<body class="min-h-screen w-full flex flex-col selection:bg-[#FFD700]/20 selection:text-[#FFD700]">
+
+  <!-- Sticky Top Command Bar -->
+  <header id="top-command-bar" class="sticky top-0 z-40 w-full glass-panel border-b border-white/15">
+    <div class="w-full max-w-none px-4 sm:px-6 lg:px-8 py-3">
+      <div class="header-top-row flex flex-wrap items-center justify-between gap-3 w-full">
+
+        <!-- Brand & Live Telemetry -->
+        <div class="header-brand-block flex items-center justify-between gap-3 w-full lg:w-auto shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 bg-black/80 /40 flex items-center justify-center shrink-0">
+			<a href="https://cron.iblogger.org/Station" target="_blank">
+<img src="favicon.ico" alt="LLM-Station Logo" class="w-5 h-5 object-contain" />
+</a>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">
+                  LLM Directory &amp; Session Memory
+                </h1>
+                <span class="px-2 py-0.5 text-[11px] font-mono font-semibold bg-black/90 text-[#FFD700] border border-[#FFD700]/40">
+                  422 ENTRIES
+                </span>
+              </div>
+              <p id="storage-status-text" class="text-xs text-slate-300 truncate">
+                Cookies active • Syncing favorites &amp; session notes
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Hub Toggle -->
+          <button
+            id="toggle-notes-view-btn"
+            type="button"
+            class="lg:!hidden px-3 py-2 text-xs font-semibold border border-[#FFD700]/50 bg-black/90 text-[#FFD700] hover:bg-[#FFD700] hover:text-black transition items-center gap-1.5 shrink-0"
+          >
+            <span>Notes &amp; Recents</span>
+            <span id="mobile-notes-badge" class="px-1.5 py-0.5 bg-[#FFD700] text-black font-mono text-[10px] font-bold">0</span>
+          </button>
+        </div>
+
+        <!-- Search, Filter, Sort & Hub Controls -->
+        <div class="header-controls-cluster flex flex-wrap sm:flex-nowrap items-center gap-2.5 flex-1 min-w-[280px] w-full lg:w-auto justify-end">
+          <div class="header-search-wrap relative flex-1 min-w-[220px]">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search 422 LLMs, tools, tasks, or your notes..."
+              autocomplete="off"
+              class="w-full pl-9 pr-8 py-2 bg-black/90 border border-white/15 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#FFD700] transition"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              title="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1"
+            >
+              ✕
+            </button>
+          </div>
+
+          <select
+            id="category-select"
+            aria-label="Filter by category"
+            class="px-3 py-2 bg-black/90 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-[#FFD700] transition shrink-0 max-w-full sm:max-w-[210px]"
+          >
+            <option value="ALL">All Categories (422)</option>
+          </select>
+
+          <select
+            id="sort-select"
+            aria-label="Sort entries"
+            class="px-3 py-2 bg-black/90 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-[#FFD700] transition shrink-0"
+          >
+            <option value="default">Default Order</option>
+            <option value="recent_fav">Most Recent Favorites</option>
+            <option value="has_notes">Has Experience Notes</option>
+            <option value="alpha">Alphabetical (A–Z)</option>
+          </select>
+
+          <button
+            id="desktop-notes-view-btn"
+            type="button"
+            class="!hidden lg:!inline-flex px-3.5 py-2 text-xs font-semibold border border-[#FFD700]/50 bg-black/90 text-[#FFD700] hover:bg-[#FFD700] hover:text-black transition items-center gap-2 shrink-0"
+          >
+            <span>My Notes &amp; Recents</span>
+            <span id="desktop-notes-badge" class="px-1.5 py-0.5 bg-[#FFD700] text-black font-mono text-[10px] font-bold">0</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Quick Filter Pills Row -->
+      <div class="header-pills-row mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap w-full">
+        <div id="quick-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar flex-1">
+          <button data-pill="all" type="button" class="pill-btn active px-3 py-1 text-xs font-semibold transition shrink-0">
+            All (422)
+          </button>
+          <button data-pill="favorites" type="button" class="pill-btn px-3 py-1 text-xs font-medium transition shrink-0">
+            ★ Favorites <span id="pill-fav-count" class="font-mono text-[11px] opacity-80">(0)</span>
+          </button>
+          <button data-pill="notes" type="button" class="pill-btn px-3 py-1 text-xs font-medium transition shrink-0">
+            ✎ With Notes <span id="pill-notes-count" class="font-mono text-[11px] opacity-80">(0)</span>
+          </button>
+          <button data-pill="llm_ui_and_interface" type="button" class="pill-btn px-3 py-1 text-xs font-medium transition shrink-0">
+            Core UIs (100)
+          </button>
+          <button data-pill="llm_model_directory_and_feed" type="button" class="pill-btn px-3 py-1 text-xs font-medium transition shrink-0">
+            Directories &amp; Feeds (12)
+          </button>
+          <button data-pill="llm_ecosystem_expanded" type="button" class="pill-btn px-3 py-1 text-xs font-medium transition shrink-0">
+            Runtimes, Agents &amp; Tools (310)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs shrink-0">
+          <button id="export-backup-btn" type="button" class="px-2.5 py-1 transition">
+            Export Backup
+          </button>
+          <label class="px-2.5 py-1 transition cursor-pointer">
+            Import Backup
+            <input id="import-backup-input" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="reset-filters-btn" type="button" class="hidden px-2.5 py-1 bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-500/40 transition">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content (100% Full Width) -->
+  <main class="flex-1 w-full max-w-none px-4 sm:px-6 lg:px-8 py-5 space-y-6">
+
+    <!-- Most Recent Favorites Strip -->
+    <section id="recent-favorites-section" class="w-full glass-panel p-4 border border-[#FFD700]/45">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="w-2.5 h-2.5 bg-[#FFD700] shadow-[0_0_10px_#FFD700]"></span>
+          <h2 class="text-sm sm:text-base font-bold text-white tracking-tight">
+            Most Recent Favorites
+          </h2>
+          <span id="recent-fav-subtitle" class="text-xs text-slate-300">
+            Saved in browser cookies so you never lose your active tools
+          </span>
+        </div>
+        <button id="toggle-recent-strip-btn" type="button" class="text-xs font-medium transition shrink-0">
+          Collapse
+        </button>
+      </div>
+
+      <div id="recent-favorites-container" class="flex gap-3 overflow-x-auto pb-1 custom-scroll w-full">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Session Notes & Recent Activity Hub Drawer/Panel -->
+    <section id="session-hub-panel" class="hidden w-full glass-panel p-4 sm:p-5 border border-white/20 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="text-[#FFD700]">✎</span> Session Notes &amp; Working Memory
+          </h2>
+          <p class="text-xs text-slate-300 mt-1">
+            Every note, task status, and last-worked timestamp is persisted to cookies (with automatic chunking &amp; localStorage mirror).
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <select id="hub-status-filter" class="px-3 py-1.5 bg-slate-950 border border-slate-700 text-xs text-white">
+            <option value="ALL">All Saved Notes &amp; Recents</option>
+            <option value="Active">Status: Active</option>
+            <option value="Tested">Status: Tested</option>
+            <option value="Hold">Status: Hold</option>
+          </select>
+          <button id="close-hub-panel-btn" type="button" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition">
+            Back to Directory
+          </button>
+        </div>
+      </div>
+
+      <div id="session-hub-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- Results Header -->
+    <div class="results-meta-bar flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-3 flex-wrap">
+        <p id="results-count-label" class="text-sm font-semibold text-slate-100">
+          Showing <span class="text-[#FFD700] font-mono">422</span> of <span class="font-mono">422</span> entries
+        </p>
+        <span id="active-filter-summary" class="text-xs text-slate-300"></span>
+      </div>
+      <p class="text-xs text-slate-300">
+        Click any card to open the <span class="text-[#FFD700] font-medium">Inspector &amp; Popup Launcher</span> or write session notes.
+      </p>
+    </div>
+
+    <!-- Directory Grid -->
+    <section id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <!-- Populated dynamically -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden glass-panel p-10 text-center space-y-3">
+      <p class="text-lg font-bold text-white">No matching LLMs or notes found</p>
+      <p class="text-sm text-slate-300 max-w-md mx-auto">
+        Try clearing your search query, switching categories, or resetting active filters.
+      </p>
+      <button id="empty-reset-btn" type="button" class="px-4 py-2 bg-[#FFD700] text-black font-bold text-sm hover:brightness-110 transition">
+        Show All 422 Entries
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-5 px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-400">
+    <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>LLM-Station Directory &amp; Session Memory Hub • All 422 entries embedded offline-ready</span>
+      <span id="footer-cookie-stats" class="font-mono text-slate-300">Cookie bytes: 0 B</span>
+    </div>
+  </footer>
+
+  <!-- Inspector & Popup Launcher Modal -->
+  <div id="inspector-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-5">
+    <div class="glass-panel border border-[#00F2FF]/35 max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 border-b border-white/15 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-1.5">
+            <span id="modal-id-badge" class="px-2 py-0.5 bg-black/90 text-[#FFD700] border border-[#FFD700]/40 font-mono text-xs font-semibold">#1</span>
+            <span id="modal-category-badge" class="px-2.5 py-0.5 bg-black/90 text-slate-200 border border-white/15 text-xs">Category</span>
+            <span id="modal-last-opened" class="text-[11px] font-mono text-slate-400"></span>
+          </div>
+          <h2 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white break-words">Title</h2>
+          <p id="modal-url-display" class="text-xs font-mono text-slate-300 break-all mt-1.5"></p>
+        </div>
+
+        <button id="modal-close-btn" type="button" aria-label="Close modal" class="p-2 bg-black/80 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/15 transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-4 sm:p-5 overflow-y-auto custom-scroll space-y-4 flex-1">
+        <!-- Summary -->
+        <div class="p-3.5 bg-black/80 border border-white/15">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Catalog Description</div>
+          <p id="modal-summary" class="text-sm text-slate-200 leading-relaxed"></p>
+        </div>
+
+        <!-- Primary Launch & Favorite Bar -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="modal-popup-btn"
+            type="button"
+            class="px-4 py-2.5 bg-white hover:bg-[#FFD700] text-black font-bold text-sm transition flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            <span>Open in Popup Window</span>
+          </button>
+
+          <a
+            id="modal-newtab-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 bg-black/90 hover:bg-slate-800 text-slate-200 font-semibold text-sm border border-white/15 transition"
+          >
+            Open in New Tab
+          </a>
+
+          <button
+            id="modal-fav-btn"
+            type="button"
+            class="px-4 py-2.5 font-semibold text-sm border transition flex items-center gap-2 ml-auto bg-slate-900 hover:bg-slate-800 border-slate-700 text-slate-200"
+          >
+            <span id="modal-fav-star">☆</span>
+            <span id="modal-fav-label">Favorite</span>
+          </button>
+        </div>
+
+        <!-- Session Notes & Task Tracker -->
+        <div class="p-4 bg-black/80 border border-white/15 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#FFD700]">Session Notes &amp; Task</span>
+            <span id="modal-save-feedback" class="text-[11px] font-mono text-slate-400">Auto-saves to cookies as you type</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="sm:col-span-2">
+              <label for="modal-task-input" class="block text-[11px] font-mono text-slate-400 mb-1">Current Task</label>
+              <input id="modal-task-input" type="text" placeholder="e.g. Test local RAG / benchmark speed..." class="w-full px-3 text-sm" />
+            </div>
+            <div>
+              <label for="modal-status-select" class="block text-[11px] font-mono text-slate-400 mb-1">Status</label>
+              <select id="modal-status-select" class="w-full px-3 text-sm">
+                <option value="Active">Active</option>
+                <option value="Tested">Tested</option>
+                <option value="Hold" selected>Hold</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="modal-note-textarea" class="block text-[11px] font-mono text-slate-400 mb-1">Experience Notes</label>
+            <textarea id="modal-note-textarea" rows="3" placeholder="Write setup notes, quirks, models tested, or prompts..." class="w-full p-3 text-sm"></textarea>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button id="modal-clear-note-btn" type="button" class="px-3.5 py-2 text-xs font-semibold transition">
+              Clear Notes
+            </button>
+            <button id="modal-save-note-btn" type="button" class="px-4 py-2 text-xs font-extrabold transition">
+              Save Notes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="hidden fixed bottom-4 right-4 z-[60] px-4 py-3 text-xs sm:text-sm font-medium text-white max-w-sm">
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="catalog.js?v=8"></script>
+</body>
+</html>

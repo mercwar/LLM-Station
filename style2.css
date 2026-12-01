@@ -1,0 +1,403 @@
+/* ==========================================================================
+   FILE 2: styel2.css (hud-components.css)
+   Cyborg + Gold Fire Gem • Zero Extra Blur • Scrollbar-Safe Sharp Edges
+   ========================================================================== */
+
+.max-w-7xl,
+#top-command-bar > div,
+main,
+footer > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: clamp(1rem, 2.25vw, 2.75rem) !important;
+  padding-right: clamp(1rem, 2.25vw, 2.75rem) !important;
+}
+
+#top-command-bar .header-top-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 0.9rem !important;
+}
+
+#top-command-bar .header-brand-block {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  flex: 0 1 auto !important;
+  min-width: 280px;
+}
+
+.lg\:max-w-3xl,
+#top-command-bar .header-controls-cluster {
+  max-width: none !important;
+  width: auto !important;
+  flex: 1 1 620px !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0.65rem !important;
+}
+
+#top-command-bar .header-search-wrap {
+  flex: 1 1 280px !important;
+  min-width: 210px !important;
+  max-width: none !important;
+}
+
+@media (max-width: 1200px) {
+  #top-command-bar .header-controls-cluster {
+    flex-wrap: wrap !important;
+    width: 100% !important;
+  }
+}
+
+#top-command-bar .header-pills-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 0.75rem !important;
+}
+
+#quick-pills {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  flex: 1 1 auto !important;
+}
+
+@media (min-width: 1024px) {
+  #toggle-notes-view-btn {
+    display: none !important;
+  }
+  #desktop-notes-view-btn {
+    display: inline-flex !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  #toggle-notes-view-btn {
+    display: inline-flex !important;
+  }
+  #desktop-notes-view-btn {
+    display: none !important;
+  }
+}
+
+/* Inputs, Selects & Textareas */
+#search-input,
+#category-select,
+#sort-select,
+#hub-status-filter,
+#modal-status-select,
+#inspector-modal textarea,
+#inspector-modal input,
+#inspector-modal select,
+#modal-task-input,
+#modal-note-textarea {
+  background: var(--text-paint) !important;
+  border: 1px solid var(--border-neutral) !important;
+  border-left: 2px solid var(--gem-gold) !important;
+  color: #ffffff !important;
+  height: 38px;
+  border-radius: 0 !important;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.94);
+  transition: border-color 130ms ease, box-shadow 130ms ease, background 130ms ease;
+}
+
+#modal-note-textarea {
+  height: auto !important;
+  min-height: 88px;
+}
+
+#search-input:focus,
+#category-select:focus,
+#sort-select:focus,
+#hub-status-filter:focus,
+#modal-status-select:focus,
+#inspector-modal textarea:focus,
+#inspector-modal input:focus,
+#inspector-modal select:focus,
+#modal-task-input:focus,
+#modal-note-textarea:focus {
+  outline: none !important;
+  border-color: var(--gem-gold) !important;
+  border-left-color: var(--cyber-cyan) !important;
+  box-shadow: 0 0 14px var(--gem-glow), 0 0 24px var(--gem-fire-shadow) !important;
+}
+
+/* Pills & Action Buttons */
+.pill-btn,
+#export-backup-btn,
+#top-command-bar label,
+#toggle-recent-strip-btn,
+#close-hub-panel-btn,
+#modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 32px;
+  background: var(--text-paint) !important;
+  border: 1px solid var(--border-neutral) !important;
+  border-left: 2px solid rgba(0, 229, 255, 0.5) !important;
+  color: #e2e8f0 !important;
+  padding: 0 0.78rem;
+  border-radius: 0 !important;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 130ms ease, border-color 130ms ease, color 130ms ease, background 130ms ease, box-shadow 130ms ease;
+}
+
+.pill-btn:hover,
+#export-backup-btn:hover,
+#top-command-bar label:hover,
+#toggle-recent-strip-btn:hover,
+#close-hub-panel-btn:hover,
+#modal-close-btn:hover {
+  border-color: var(--border-gold) !important;
+  border-left-color: var(--gem-ember) !important;
+  color: var(--gem-core) !important;
+  background: rgba(18, 14, 10, 0.96) !important;
+  box-shadow: 0 0 12px var(--gem-glow);
+}
+
+.pill-btn.bg-\[\#00F2FF\],
+.pill-btn.active {
+  background: var(--fire-gem-grad) !important;
+  border-color: var(--gem-core) !important;
+  color: #060504 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 16px var(--gem-glow), 0 0 24px var(--gem-fire-shadow) !important;
+}
+
+#toggle-notes-view-btn,
+#desktop-notes-view-btn {
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  height: 38px;
+  padding: 0 0.95rem;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, rgba(22, 15, 7, 0.96) 0%, rgba(6, 7, 10, 0.97) 100%) !important;
+  border: 1px solid var(--border-gold) !important;
+  border-left: 3px solid var(--cyber-cyan) !important;
+  color: var(--gem-gold) !important;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0 14px var(--gem-glow);
+}
+
+#toggle-notes-view-btn:hover,
+#desktop-notes-view-btn:hover {
+  background: var(--fire-gem-grad) !important;
+  border-color: var(--gem-core) !important;
+  color: #050507 !important;
+  box-shadow: 0 0 20px var(--gem-glow), 0 0 28px var(--gem-fire-shadow) !important;
+}
+
+/* Panels & Grid */
+#recent-favorites-section,
+#session-hub-panel,
+#empty-state {
+  width: 100% !important;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    var(--glass-panel) !important;
+  border: 1px solid var(--border-neutral) !important;
+  border-left: 3px solid var(--cyber-cyan) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.84) !important;
+}
+
+#recent-favorites-section {
+  border-color: var(--border-gold) !important;
+  border-left: 3px solid var(--gem-gold) !important;
+  border-top: 2px solid var(--gem-amber) !important;
+}
+
+#catalog-grid {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(325px, 1fr)) !important;
+  gap: 1.1rem !important;
+  background: transparent !important;
+  border: none !important;
+  align-items: stretch !important;
+}
+
+#catalog-grid > *,
+#recent-favorites-container > *,
+#session-hub-list > * {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  background: var(--cyborg-surface) !important;
+  border: 1px solid var(--border-neutral) !important;
+  border-left: 2px solid rgba(0, 229, 255, 0.45) !important;
+  border-top: 2px solid rgba(255, 185, 20, 0.45) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8) !important;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, box-shadow 140ms ease !important;
+}
+
+#catalog-grid > *:hover,
+#recent-favorites-container > *:hover,
+#session-hub-list > *:hover {
+  background: var(--cyborg-surface-hover) !important;
+  transform: translateY(-3px);
+  border-color: var(--gem-gold) !important;
+  border-left-color: var(--cyber-cyan) !important;
+  border-top-color: var(--gem-core) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.92), 0 0 16px var(--gem-glow), 0 0 26px var(--gem-fire-shadow) !important;
+}
+
+#catalog-grid button[class*="00F2FF"],
+#recent-favorites-container button[class*="00F2FF"],
+#session-hub-list button[class*="00F2FF"],
+#catalog-grid a[class*="00F2FF"] {
+  background: rgba(255, 248, 225, 0.94) !important;
+  border-color: var(--gem-gold) !important;
+  color: #050507 !important;
+  font-weight: 800 !important;
+  border-radius: 0 !important;
+}
+
+#catalog-grid button[class*="00F2FF"]:hover,
+#recent-favorites-container button[class*="00F2FF"]:hover,
+#session-hub-list button[class*="00F2FF"]:hover,
+#catalog-grid a[class*="00F2FF"]:hover {
+  background: var(--fire-gem-grad) !important;
+  border-color: var(--gem-core) !important;
+  color: #050507 !important;
+  box-shadow: 0 0 14px var(--gem-glow), 0 0 20px var(--gem-fire-shadow);
+}
+
+/* Scoped Readout Plates */
+.results-meta-bar > div > p,
+.results-meta-bar > p {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--text-paint);
+  border: 1px solid var(--border-neutral);
+  border-left: 2px solid var(--cyber-cyan);
+  padding: 0.28rem 0.7rem;
+  border-radius: 0 !important;
+  color: #e2e8f0 !important;
+}
+
+#recent-fav-subtitle,
+#modal-summary,
+#modal-url-display {
+  background: var(--text-paint) !important;
+  border: 1px solid rgba(255, 200, 60, 0.14);
+  border-radius: 0 !important;
+  padding: 0.55rem 0.75rem;
+  color: #e6ecf2 !important;
+  line-height: 1.5;
+}
+
+/* Modal & Toast */
+#inspector-modal {
+  background: rgba(3, 4, 7, 0.84) !important;
+}
+
+#inspector-modal > .glass-panel {
+  background: rgba(7, 8, 13, 0.96) !important;
+  border: 1px solid var(--border-cyan) !important;
+  border-left: 3px solid var(--cyber-cyan) !important;
+  border-top: 2px solid var(--gem-gold) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.95), 0 0 28px var(--gem-fire-shadow) !important;
+}
+
+#modal-popup-btn {
+  background: #fff8dc !important;
+  border: 1px solid var(--gem-gold) !important;
+  color: #050507 !important;
+  font-weight: 800 !important;
+  border-radius: 0 !important;
+}
+
+#modal-popup-btn:hover,
+#modal-save-note-btn {
+  background: var(--fire-gem-grad) !important;
+  border-color: var(--gem-core) !important;
+  color: #050507 !important;
+  font-weight: 800 !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 18px var(--gem-glow), 0 0 24px var(--gem-fire-shadow) !important;
+}
+
+#modal-newtab-link,
+#modal-fav-btn,
+#modal-clear-note-btn {
+  background: var(--text-paint) !important;
+  border: 1px solid var(--border-neutral) !important;
+  color: #f8fafc !important;
+  border-radius: 0 !important;
+  transition: border-color 130ms ease, color 130ms ease, box-shadow 130ms ease;
+}
+
+#modal-newtab-link:hover,
+#modal-fav-btn:hover,
+#modal-clear-note-btn:hover {
+  border-color: var(--border-gold) !important;
+  color: var(--gem-gold) !important;
+  box-shadow: 0 0 12px var(--gem-glow);
+}
+
+#toast-banner {
+  background: rgba(7, 8, 13, 0.96) !important;
+  border: 1px solid rgba(255, 195, 45, 0.35) !important;
+  border-left: 3px solid var(--cyber-cyan) !important;
+  border-radius: 0 !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.92), 0 0 18px var(--gem-fire-shadow) !important;
+}
+
+/* Active Filter Pill (All / Favorites / With Notes / Category Pills) */
+#quick-pills .pill-btn.active {
+  background: var(--fire-gem-grad) !important;
+  border-color: var(--gem-core) !important;
+  border-left-color: var(--gem-core) !important;
+  color: #050403 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 16px var(--gem-glow), 0 0 24px var(--gem-fire-shadow) !important;
+}
+
+/* Favorited Card & Star Highlight */
+#catalog-grid > article.is-fav {
+  border-color: rgba(255, 215, 0, 0.65) !important;
+  border-top: 2px solid #ffd700 !important;
+}
+
+#catalog-grid > article.is-fav button[title="Remove from Favorites"],
+#modal-fav-btn.is-favorited {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.24), rgba(255, 110, 0, 0.2)) !important;
+  border-color: #ffd700 !important;
+  color: #ffd700 !important;
+  box-shadow: 0 0 12px rgba(255, 180, 0, 0.35) !important;
+}
