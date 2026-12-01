@@ -46,7 +46,7 @@
 ###### 🪟 Launch Smoothly in Popup Windows: Click any tool to open its inspector and launch it in a dedicated popup window or new tab without getting stuck behind blocked embedded frames.
 ###### 💾 Back Up & Move Your Saved Data Anytime: Export your favorites and notes to a JSON file whenever you want, or import a backup to restore your personal setup.
 
-## 📁 Public LLM Access
+## ✅ Public LLM Access
 
 <div style="text-align: center; margin-bottom: 24px;">
     <a target="_self" title="CLICK HERE to ENTER the LLM-Station FREE!" href="https://mercwar.github.io/LLM-Station">
