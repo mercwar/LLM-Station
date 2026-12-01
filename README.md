@@ -56,3 +56,60 @@ Then visit `http://localhost:8080` in your browser.
 ## 📄 License
 
 Open-source and free to use, modify, and self-host.
+# 🌌 LLM-Station • Directory & Session Memory Hub
+
+LLM-Station is a fast, offline-ready directory and workbench for 422+ LLM UIs, desktop clients, runtimes, and AI agents. Featuring a translucent gunmetal-and-gold HUD, real-time search, popup launcher, and cookie-backed session memory to save favorites, notes, and workflow statuses with zero backend required.
+
+---
+
+## ✨ Key Features
+
+* **422+ Curated Tools & Frontends:** Browse local desktop clients (`LM Studio`, `Jan`, `GPT4All`), self-hosted web UIs (`Open WebUI`, `LibreChat`, `LobeChat`), inference engines (`Ollama`, `llama.cpp`, `vLLM`), coding agents, and RAG tools.
+* **Real-Time Search & Multi-Facet Filtering:** Filter instantly by category, quick-access ecosystem pills (`Core UIs`, `Directories & Feeds`, `Runtimes & Agents`), favorites, or active notes.
+* **Persistent Session Memory (Zero Backend):** Automatically saves **Favorites**, **Experience Notes**, **Current Tasks**, and **Status Tags** (`Active`, `Tested`, `Bookmark`) directly to browser cookies (with automatic chunking) and mirrors them to `localStorage`.
+* **Inspector & Popup Launcher:** Inspect catalog summaries, launch external interfaces in dedicated popup windows (bypassing `X-Frame-Options` iframe restrictions), and log benchmark notes on the fly.
+* **Portable JSON Backup & Restore:** Export or import your entire favorites and session notes state across machines in one click.
+* **100% Full-Width Responsive Flexbox UI:** Stretches edge-to-edge across widescreen monitors with translucent glass panels and high-contrast dark text backing.
+
+---
+
+## 📁 Project Structure
+
+```text
+llm-station/
+├── index.html       # Widescreen HTML shell, header controls & Inspector Modal
+├── style1.css       # Core theme variables, cosmic backdrop (pllmb.jpg) & scrollbars
+├── styel2.css       # Full-width flex layout, translucent cards, pills & modal styles
+├── catalog.js       # Embedded 422-entry LLM catalog & cookie/session state engine
+├── favicon.png      # Gold 4-grid HUD favicon
+├── pllmb.jpg        # Full-bleed space background image
+└── README.md        # Project documentation
+```
+
+---
+
+## 🚀 Quick Start
+
+1. **Clone or Download** this repository to your local machine.
+2. Ensure `index.html`, `style1.css`, `styel2.css`, `catalog.js`, `favicon.png`, and `pllmb.jpg` are in the same folder.
+3. **Open `index.html`** directly in Chrome, Edge, Firefox, or Brave—no Node.js server, build step, or Docker container required.
+
+*(Optional)* Serve locally via Python:
+```bash
+python -m http.server 8080
+```
+Then navigate to `http://localhost:8080`.
+
+---
+
+## 🛠️ Customization
+
+* **Background Image:** Replace `pllmb.jpg` with your own artwork or update `url('pllmb.jpg')` inside `style1.css`.
+* **Glass Transparency:** Adjust `--glass-card` and `--text-paint` in `:root` inside `style1.css` to fine-tune card opacity.
+* **Add New Entries:** Append objects (`id`, `name`, `category`, `url`, `summary`) to the catalog array in `catalog.js`.
+
+---
+
+## 📄 License
+
+Open-source and free to use, modify, and self-host.
