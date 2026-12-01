@@ -8,7 +8,7 @@
     </a>
 </div>
 
-# 🌌 LLM-Station • Directory & Session Memory Hub
+### 🌌 LLM-Station • Directory & Session Memory Hub
 
 <div style="text-align: center; margin-bottom: 24px;">
     <a target="_self" title="CLICK HERE to ENTER the LLM-Station FREE!" href="https://mercwar.github.io/LLM-Station">
@@ -27,7 +27,7 @@
 ###### No accounts, no subscriptions, and no complicated setup. Just open the hub, search or filter what you need, launch tools in a click, and let your browser remember your favorites, tasks, and notes.
 
 
-## ✨ What You Can Do
+#### ✨ FIND ANY LLM NOW AND FREE!
 
 <div style="text-align: center; margin-bottom: 24px;">
     <a target="_self" title="CLICK HERE to ENTER the LLM-Station FREE!" href="https://mercwar.github.io/LLM-Station">
