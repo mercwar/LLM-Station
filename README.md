@@ -1,115 +1,113 @@
+<div style="text-align: center; margin-bottom: 24px;">
+    <a target="_self" title="CLICK HERE to ENTER the GATEWAY FREE!" href="https://mercwar.github.io/Constellation/index.html">
+    <img 
+        src="https://raw.githubusercontent.com/mercwar/Robo-Knight-Gallery/refs/heads/main/Version%207/image_d2a07390.png" 
+        alt="Mercwar Constellation - Gateway Access" 
+        style="width:100%; height:auto; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.6);"
+    />
+    </a>
+</div>
+
 # 🌌 LLM-Station • Directory & Session Memory Hub
 
-**LLM-Station** is a fast, offline-ready, single-page web interface for browsing, filtering, launching, and tracking **422+ Large Language Model UIs, desktop clients, local runtimes, coding agents, and RAG platforms**.
+<div style="text-align: center; margin-bottom: 24px;">
+    <a target="_self" title="CLICK HERE to ENTER the LLM-Station FREE!" href="https://mercwar.github.io/LLM-Station">
+    <img 
+        src="llms4.jpg" 
+        alt="Mercwar LLM-Station - Portal Access" 
+        style="width:100%; height:auto; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.6);"
+    />
+    </a>
+</div>
 
-Designed with a widescreen, translucent gunmetal-and-gold HUD aesthetic over a cosmic backdrop, it turns a massive static directory into an interactive personal workbench with built-in session memory.
+###### "<i>I am CVBGOD, and I have given it to you</i>!"
 
----
+###### **LLM-Station** is a fast, ready-to-use directory and personal workbench for exploring, launching, and keeping track of **422+ AI chat interfaces, desktop apps, local AI tools, coding agents, and model directories**—all in one place.
 
-## ✨ Key Features
+###### No accounts, no subscriptions, and no complicated setup. Just open the hub, search or filter what you need, launch tools in a click, and let your browser remember your favorites, tasks, and notes.
 
-* **422+ Curated Tools & Frontends:** Covers local desktop clients (`LM Studio`, `Jan`, `GPT4All`), self-hosted web UIs (`Open WebUI`, `LibreChat`, `LobeChat`), inference engines (`Ollama`, `llama.cpp`, `vLLM`), coding agents, and directories.
-* **Real-Time Search & Multi-Facet Filtering:** Filter instantly by category, quick-access pills (`Core UIs`, `Directories & Feeds`, `Runtimes & Agents`), favorites, or entries with active notes.
-* **Persistent Session Memory (Zero Backend):** Automatically saves your **Favorites**, **Experience Notes**, **Current Tasks**, and **Status Tags** (`Active`, `Tested`, `Bookmark`) directly to browser cookies (with automatic chunking) and mirrors them to `localStorage`.
-* **Inspector & Popup Launcher:** Click any card to inspect its catalog summary, launch it in a dedicated popup window (bypassing `X-Frame-Options` iframe blocks), or log benchmark notes.
-* **Portable JSON Backup & Restore:** Export or import your entire favorites and session notes state with one click.
-* **100% Full-Width Responsive Flexbox UI:** Stretches edge-to-edge across widescreen monitors with translucent glass panels and high-contrast text backing.
 
----
+## ✨ What You Can Do
 
-## 📁 Project Structure
+<div style="text-align: center; margin-bottom: 24px;">
+    <a target="_self" title="CLICK HERE to ENTER the LLM-Station FREE!" href="https://mercwar.github.io/LLM-Station">
+    <img 
+        src="llms2.jpg" 
+        alt="Mercwar LLM-Station - Portal Access" 
+        style="width:100%; height:auto; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.6);"
+    />
+    </a>
+</div>
 
-```text
-llm-station/
-├── index.html       # Main widescreen HTML shell & Inspector Modal
-├── style1.css       # Core theme variables, cosmic backdrop (pllmb.jpg) & scrollbars
-├── styel2.css       # Full-width flex layout, translucent cards, pills & modal styles
-├── catalog.js       # Embedded 422-entry LLM catalog & cookie/session state engine
-├── pllmb.jpg        # Full-bleed space background image
-└── README.md        # Project documentation
-```
 
----
+###### 🚀 Browse 422+ AI Tools & Interfaces: Discover chat UIs, desktop clients (LM Studio, Jan, GPT4All), web frontends (Open WebUI, LibreChat, LobeChat), local runtimes, coding assistants, and directories without losing track of links.
+###### 🔍 Find Tools Fast: Search by name, keyword, task, or your own notes, or filter with one click using category dropdowns and quick pills (All, ★ Favorites, ✎ With Notes, Core UIs, Directories & Feeds, and Runtimes, Agents & Tools).
+###### ⭐ Keep Your Favorites & Notes Automatically: Star your go-to tools for quick access in the Most Recent Favorites strip, and save Current Tasks, Experience Notes, and Status Tags (Active, Tested, Bookmark) right in your browser.
+###### 🪟 Launch Smoothly in Popup Windows: Click any tool to open its inspector and launch it in a dedicated popup window or new tab without getting stuck behind blocked embedded frames.
+###### 💾 Back Up & Move Your Saved Data Anytime: Export your favorites and notes to a JSON file whenever you want, or import a backup to restore your personal setup.
 
-## 🚀 Quick Start
-
-1. **Clone or Download** this repository into a local folder.
-2. Ensure `pllmb.jpg`, `style1.css`, `styel2.css`, `catalog.js`, and `index.html` are in the same directory.
-3. **Open `index.html`** directly in any modern browser (Chrome, Edge, Firefox, Brave)—no build step, Node.js server, or Docker container required.
-
-*(Optional)* To serve it locally via Python or VS Code Live Server:
-```bash
-python -m http.server 8080
-```
-Then visit `http://localhost:8080` in your browser.
 
 ---
 
-## 🛠️ Customization
+## 📁 Public LLM Access
 
-* **Swap the Background:** Replace `pllmb.jpg` with your own image or update the `url('pllmb.jpg')` path inside `style1.css`.
-* **Adjust Card Transparency:** Edit `--glass-card` and `--text-paint` inside `:root` in `style1.css` to make the catalog cards more or less transparent.
-* **Add New Tools:** Append new objects to the catalog array inside `catalog.js` with `id`, `name`, `category`, `url`, and `summary` fields.
+<div style="text-align: center; margin-bottom: 24px;">
+    <a target="_self" title="CLICK HERE to ENTER the LLM-Station FREE!" href="https://mercwar.github.io/LLM-Station">
+    <img 
+        src="llmss.png" 
+        alt="Mercwar LLM-Station - Portal Access" 
+        style="width:100%; height:auto; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.6);"
+    />
+    </a>
+</div>
+
+###### Jump straight into **[LLM-Station](https://mercwar.github.io/LLM-Station)** and experience the **[Constellation](https://mercwar.github.io/Constellation/)** Gateway anytime.
 
 ---
+
+## 🚀 How to Use It
+
+<div style="text-align: center; margin-bottom: 24px;">
+    <a target="_self" title="CLICK HERE to ENTER the LLM-Station FREE!" href="https://mercwar.github.io/LLM-Station">
+    <img 
+        src="llms3.jpg" 
+        alt="Mercwar LLM-Station - Portal Access" 
+        style="width:100%; height:auto; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.6);"
+    />
+    </a>
+</div>
+
+#####
+1. **Open LLM-Station** in your browser.
+2. **Search or filter** to narrow down the 422+ tools by category, favorites, or notes.
+3. **Star (`★`) your favorites** so they stay pinned at the top for quick return visits.
+4. **Click a card to open the Inspector**, launch the tool via **Popup Window** or **New Tab**, and jot down what you tried or what you're working on next.
+5. **Open "My Notes & Recents"** anytime to review everything you've saved and tested.
+
+---
+
+###### 🛡️ Privacy & Saving Your Work
+
+<div style="text-align: center; margin-bottom: 24px;">
+    <a target="_self" title="CLICK HERE to ENTER the LLM-Station FREE!" href="https://mercwar.github.io/LLM-Station">
+    <img 
+        src="llms1.jpg" 
+        alt="Mercwar LLM-Station - Portal Access" 
+        style="width:100%; height:auto; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.6);"
+    />
+    </a>
+</div>
+
+
+##### 💥 **Saved Locally in Your Browser:** Your favorites, notes, and statuses are stored directly in your browser's cookies and `localStorage`—no external account or server database is required.
+##### 💥 **Keep a Copy with Export Backup:** Because browser storage lives in your current browser profile, use **Export Backup** to save a JSON copy of your notes and favorites, and **Import Backup** to load it back later.
+
 
 ## 📄 License
 
-Open-source and free to use, modify, and self-host.
-# 🌌 LLM-Station • Directory & Session Memory Hub
+Open-source and free to use and share.
 
-LLM-Station is a fast, offline-ready directory and workbench for 422+ LLM UIs, desktop clients, runtimes, and AI agents. Featuring a translucent gunmetal-and-gold HUD, real-time search, popup launcher, and cookie-backed session memory to save favorites, notes, and workflow statuses with zero backend required.
-
----
-
-## ✨ Key Features
-
-* **422+ Curated Tools & Frontends:** Browse local desktop clients (`LM Studio`, `Jan`, `GPT4All`), self-hosted web UIs (`Open WebUI`, `LibreChat`, `LobeChat`), inference engines (`Ollama`, `llama.cpp`, `vLLM`), coding agents, and RAG tools.
-* **Real-Time Search & Multi-Facet Filtering:** Filter instantly by category, quick-access ecosystem pills (`Core UIs`, `Directories & Feeds`, `Runtimes & Agents`), favorites, or active notes.
-* **Persistent Session Memory (Zero Backend):** Automatically saves **Favorites**, **Experience Notes**, **Current Tasks**, and **Status Tags** (`Active`, `Tested`, `Bookmark`) directly to browser cookies (with automatic chunking) and mirrors them to `localStorage`.
-* **Inspector & Popup Launcher:** Inspect catalog summaries, launch external interfaces in dedicated popup windows (bypassing `X-Frame-Options` iframe restrictions), and log benchmark notes on the fly.
-* **Portable JSON Backup & Restore:** Export or import your entire favorites and session notes state across machines in one click.
-* **100% Full-Width Responsive Flexbox UI:** Stretches edge-to-edge across widescreen monitors with translucent glass panels and high-contrast dark text backing.
-
----
-
-## 📁 Project Structure
-
-```text
-llm-station/
-├── index.html       # Widescreen HTML shell, header controls & Inspector Modal
-├── style1.css       # Core theme variables, cosmic backdrop (pllmb.jpg) & scrollbars
-├── styel2.css       # Full-width flex layout, translucent cards, pills & modal styles
-├── catalog.js       # Embedded 422-entry LLM catalog & cookie/session state engine
-├── favicon.png      # Gold 4-grid HUD favicon
-├── pllmb.jpg        # Full-bleed space background image
-└── README.md        # Project documentation
-```
-
----
-
-## 🚀 Quick Start
-
-1. **Clone or Download** this repository to your local machine.
-2. Ensure `index.html`, `style1.css`, `styel2.css`, `catalog.js`, `favicon.png`, and `pllmb.jpg` are in the same folder.
-3. **Open `index.html`** directly in Chrome, Edge, Firefox, or Brave—no Node.js server, build step, or Docker container required.
-
-*(Optional)* Serve locally via Python:
-```bash
-python -m http.server 8080
-```
-Then navigate to `http://localhost:8080`.
-
----
-
-## 🛠️ Customization
-
-* **Background Image:** Replace `pllmb.jpg` with your own artwork or update `url('pllmb.jpg')` inside `style1.css`.
-* **Glass Transparency:** Adjust `--glass-card` and `--text-paint` in `:root` inside `style1.css` to fine-tune card opacity.
-* **Add New Entries:** Append objects (`id`, `name`, `category`, `url`, `summary`) to the catalog array in `catalog.js`.
-
----
-
-## 📄 License
-
-Open-source and free to use, modify, and self-host.
+<p align="left">
+  <b>Mercwar AI • Constellation Gateway Uplink • Cyborg Ecosystem</b><br/>
+  <sub>Copyright © 2026 Mercwar AI. All rights reserved.</sub>
+</p>
