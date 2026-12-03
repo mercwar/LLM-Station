@@ -20,7 +20,7 @@
     </a>
 </div>
 
-###### "<i>I am CVBGOD, and I have given it to you</i>!"
+###### ✨"<i>I am CVBGOD, and I have given it to you...</i>!"
 
 ###### **LLM-Station** is a fast, ready-to-use directory and personal workbench for exploring, launching, and keeping track of **422+ AI chat interfaces, desktop apps, local AI tools, coding agents, and model directories**—all in one place.
 
