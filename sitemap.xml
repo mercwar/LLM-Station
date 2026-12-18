@@ -1,49 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/pllmb.jpg</loc>
-  </url>
-  <url>
     <loc>https://github.com/mercwar/LLM-Station/blob/main/llmss.png</loc>
-  </url>
-  <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/gateway.html</loc>
-  </url>
-  <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/LICENSE</loc>
-  </url>
-  <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/_config.yml</loc>
-  </url>
-  <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/style2.css</loc>
-  </url>
-  <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/LLMS.JSON</loc>
-  </url>
-  <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/index.html</loc>
   </url>
   <url>
     <loc>https://github.com/mercwar/LLM-Station/blob/main/sitemap.xml</loc>
   </url>
   <url>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/README.md</loc>
+  </url>
+  <url>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/LICENSE</loc>
+  </url>
+  <url>
     <loc>https://github.com/mercwar/LLM-Station/blob/main/.gitmodules</loc>
   </url>
   <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/README.md</loc>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/index.html</loc>
+  </url>
+  <url>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/google77a4b19e8f99751c.html</loc>
   </url>
   <url>
     <loc>https://github.com/mercwar/LLM-Station/blob/main/.gitattributes</loc>
   </url>
   <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/fire-site.sh</loc>
-  </url>
-  <url>
     <loc>https://github.com/mercwar/LLM-Station/blob/main/llms3.jpg</loc>
   </url>
   <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/llms2.jpg</loc>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/_config.yml</loc>
+  </url>
+  <url>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/gateway.html</loc>
+  </url>
+  <url>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/style1.css</loc>
   </url>
   <url>
     <loc>https://github.com/mercwar/LLM-Station/blob/main/catalog.js</loc>
@@ -52,18 +43,27 @@
     <loc>https://github.com/mercwar/LLM-Station/blob/main/llms1.jpg</loc>
   </url>
   <url>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/llms4.jpg</loc>
+  </url>
+  <url>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/pllmb.jpg</loc>
+  </url>
+  <url>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/LLMS.JSON</loc>
+  </url>
+  <url>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/fire-site.sh</loc>
+  </url>
+  <url>
     <loc>https://github.com/mercwar/LLM-Station/blob/main/favicon.ico</loc>
   </url>
   <url>
     <loc>https://github.com/mercwar/LLM-Station/blob/main/.github/workflows/fire-site.yml</loc>
   </url>
   <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/style1.css</loc>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/style2.css</loc>
   </url>
   <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/llms4.jpg</loc>
-  </url>
-  <url>
-    <loc>https://github.com/mercwar/LLM-Station/blob/main/google77a4b19e8f99751c.html</loc>
+    <loc>https://github.com/mercwar/LLM-Station/blob/main/llms2.jpg</loc>
   </url>
 </urlset>
